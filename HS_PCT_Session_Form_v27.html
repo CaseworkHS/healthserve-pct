@@ -3654,15 +3654,7 @@ function saveSectionAsPDF(blockId, type) {
   <div class="filename-note">Save as: <strong>${filename}.pdf</strong></div>
   <pre>${content.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</pre>
   <div class="print-footer">HealthServe Psychotherapy & Counselling Team — Confidential. Not for distribution.</div>
-<script>
-// v27 autosave draft + session-log CSV
-const DRAFT_KEY='hs_pct_session_draft_v27';
-function saveDraft(){const d={};document.querySelectorAll('input,textarea,select').forEach(el=>{if(el.id&&el.type!=='password'&&!el.id.startsWith('login'))d[el.id]=el.type==='checkbox'?el.checked:el.value});localStorage.setItem(DRAFT_KEY,JSON.stringify(d));const n=document.getElementById('autosaveNote');if(n)n.textContent='Draft autosaved '+new Date().toLocaleTimeString('en-SG')}
-function restoreDraft(){try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'{}');Object.entries(d).forEach(([id,v])=>{const el=document.getElementById(id);if(el){if(el.type==='checkbox')el.checked=v;else el.value=v}});}catch(e){}}
-document.addEventListener('input',()=>{clearTimeout(window._draftT);window._draftT=setTimeout(saveDraft,800)});
-window.addEventListener('load',()=>{const b=document.createElement('div');b.id='autosaveNote';b.style.cssText='position:fixed;bottom:12px;right:12px;background:#231F1F;color:#fff;padding:8px 12px;border-radius:8px;font-size:12px;z-index:9999;pointer-events:none';b.textContent='Autosave on';document.body.appendChild(b);restoreDraft();const lb=document.getElementById('loginBtn');if(lb){lb.disabled=false;lb.textContent='Sign In'}});
-function downloadSessionLogCSV(){const v=id=>(document.getElementById(id)?.value||'').replaceAll('"','""');const row=[v('sessionDate'),v('caseId'),v('counsellorSelect'),v('sessionNo'),v('followUpDate')];const csv='Date,Case ID,Counsellor,Session No,Follow-up Date\n"'+row.join('","')+'"';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='session_log_row.csv';a.click()}
-</script></body></html>`;
+</body></html>`;
 
   const win = window.open('', '_blank', 'width=800,height=700');
   if (!win) { alert('Pop-up blocked. Please allow pop-ups for this site.'); return; }
